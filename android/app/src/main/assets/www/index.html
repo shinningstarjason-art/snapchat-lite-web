@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>SnapLite — Snapchat Lite Web</title><meta name="description" content="A tiny Snapchat Lite web app with a phone interface. Camera, stories, chat and snaps in under 5 MB."><meta name="theme-color" content="#fffc00"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"></head>
+<body><div class="phone" id="app">
+<header class="top"><button class="iconbtn" id="profileBtn" aria-label="Profile">👤</button><div class="logo">👻 SnapLite</div><button class="iconbtn" id="searchBtn" aria-label="Search friends">🔍</button></header>
+<section class="stories" id="stories"></section>
+<main>
+<section class="screen active" id="screen-camera">
+<div class="camera-wrap"><video id="cam" autoplay playsinline muted></video><canvas id="snapCanvas" hidden></canvas><div id="camFallback" class="fallback">📸<p>Camera preview<br><small>Allow camera, or tap Capture to use a fun gradient snap.</small></p></div>
+<div class="cam-top"><button id="flashBtn" class="chip">⚡ Flash</button><button id="flipBtn" class="chip">🔄 Flip</button></div>
+<div class="filters" id="filters"></div>
+<div class="draw-tools"><button data-tool="text">T</button><button data-tool="sticker">⭐</button><button data-tool="draw">✏️</button></div>
+<input id="caption" placeholder="Add a caption...">
+</div>
+<div class="capture-row"><button class="sidebtn" id="galleryBtn">🖼️</button><button id="captureBtn" aria-label="Capture snap"></button><button class="sidebtn" id="switchMode">💬</button></div>
+<p class="hint">Tap the big circle to snap • Hold to layer text</p>
+</section>
+<section class="screen" id="screen-chat"><h2>Chats</h2><div id="chatSearch"><input id="friendSearch" placeholder="Search friends..."></div><ul id="chatList"></ul></section>
+<section class="screen" id="screen-stories"><h2>Stories</h2><div id="storyGrid" class="story-grid"></div><h3>Discover</h3><div class="discover"><div>🌍<span>World</span></div><div>🎵<span>Music</span></div><div>⚽<span>Sport</span></div><div>🍕<span>Food</span></div></div></section>
+<section class="screen" id="screen-map"><h2>Map</h2><div class="map"><div class="pin" style="left:22%;top:30%">👤<span>You</span></div><div class="pin" style="left:62%;top:48%">👻</div><div class="pin" style="left:45%;top:68%">👻</div><p>Friends nearby in Passirano</p></div></section>
+<section class="screen" id="screen-profile"><div class="avatar big">👤</div><h2 id="myName">Jason</h2><p class="handle">@shinningstarjason</p><div class="stats"><div><b id="snapScore">0</b><span>Snap Score</span></div><div><b>128</b><span>Friends</span></div><div><b id="sentCount">0</b><span>Sent</span></div></div><button class="primary" id="addStoryBtn">+ Add to My Story</button><div class="settings"><button>🔒 Privacy</button><button>🔔 Notifications</button><button>⬇️ Download Lite (under 5 MB)</button></div></section>
+</main>
+<nav class="bottom"><button data-screen="chat">💬<span>Chat</span></button><button data-screen="map">🗺️<span>Map</span></button><button data-screen="camera" class="camnav active">📸</button><button data-screen="stories">👻<span>Stories</span></button><button data-screen="profile">👤<span>Profile</span></button></nav>
+<div id="viewer" hidden><div class="viewer-top"><span id="viewerName"></span><span id="viewerTimer">10s</span><button id="closeViewer">✕</button></div><div id="viewerBody"></div><div class="reply"><input id="replyInput" placeholder="Reply..."><button id="sendReply">➤</button></div></div>
+<div id="toast"></div>
+</div><script src="app.js"></script></body></html>
